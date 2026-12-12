@@ -32,7 +32,14 @@ export default defineConfig({
     },
   },
   plugins: [
-    tanstackStart({ srcDirectory: "src" }),
+    tanstackStart({
+      srcDirectory: "src",
+      // Disable route-level code splitting so no ?tsr-split URLs are generated.
+      // Those URLs contain "split" which Brave's ad blocker flags as a tracker.
+      router: {
+        codeSplittingOptions: { defaultBehavior: [] },
+      },
+    }),
     react(),
   ],
 });

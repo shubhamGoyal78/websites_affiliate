@@ -3,5 +3,14 @@
   "name": "base44-tanstack-app",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "src/server.js"
+  "main": "src/server.js",
+  "unsafe": {
+    "bindings": [
+      {
+        "name": "__EXPRESS_API__",
+        "type": "service",
+        "service": "express-api"
+      }
+    ]
+  }
 }

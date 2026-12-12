@@ -1,7 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = typeof process !== 'undefined' && process.env.API_BASE
+  ? process.env.API_BASE
+  : 'http://localhost:3001';
 
 const DEFAULT_SETTINGS = {
   site_name: "Pickwise",
@@ -87,7 +89,6 @@ export const getCategoryPage = createServerFn({ method: "GET" })
 
     const subcategories = site.categories.filter((item) => item.parent_category === data.slug);
 
-    // Build query params
     const params = new URLSearchParams();
     params.append('status', 'published');
     params.append('category', data.slug);
@@ -105,16 +106,9 @@ export const getCategoryPage = createServerFn({ method: "GET" })
       fetchAPI('/api/products?status=published&limit=200'),
     ]);
 
-    // Get unique brands
     const brands = [...new Set(allProducts.map(p => p.brand).filter(Boolean))].sort();
 
-    return {
-      ...site,
-      category,
-      subcategories,
-      products,
-      brands,
-    };
+    return { ...site, category, subcategories, products, brands };
   });
 
 export const getProductPage = createServerFn({ method: "GET" })
@@ -167,12 +161,7 @@ export const getBlogPost = createServerFn({ method: "GET" })
       ),
     ]);
 
-    return {
-      ...site,
-      post,
-      products,
-      relatedPosts,
-    };
+    return { ...site, post, products, relatedPosts };
   });
 
 export const getSearchResults = createServerFn({ method: "GET" })

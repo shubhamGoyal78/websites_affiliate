@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "server": "node server/index.js",
-    "dev:all": "concurrently -n \"api,vite\" -c \"yellow,cyan\" \"node server/index.js\" \"vite dev\"",
+    "dev:all": "concurrently -n \"api,vite\" -c \"yellow,cyan\" \"node server/index.js\" \"vite dev\" --no-color < /dev/null",
     "build": "vite build",
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
@@ -52,6 +52,7 @@
     "@tanstack/react-router-ssr-query": "1.167.3",
     "@tanstack/react-start": "^1.168.60",
     "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.11.1",
     "body-parser": "^2.4.0",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
