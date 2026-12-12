@@ -8,6 +8,7 @@
     "server": "node server/index.js",
     "dev:all": "concurrently -n \"api,vite\" -c \"yellow,cyan\" \"node server/index.js\" \"vite dev\" --no-color < /dev/null",
     "build": "vite build",
+    "build:pages": "vite build --config vite.pages.config.js && mv dist-pages/pages.html dist-pages/index.html && cp dist-pages/index.html dist-pages/404.html",
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview"

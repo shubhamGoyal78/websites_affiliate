@@ -9,6 +9,7 @@ export function getRouter() {
   const queryClient = createQueryClient();
   const router = createRouter({
     routeTree,
+    basepath: (typeof import.meta !== "undefined" && import.meta.env?.VITE_BASE_PATH) || "/",
     context: { queryClient },
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
